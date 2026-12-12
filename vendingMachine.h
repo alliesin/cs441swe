@@ -28,9 +28,18 @@ public:
 	void refill()
 	{
 		// The refill() method is responsible for refilling the vending machine with snacks.
-		// Door must be open for refill, and the machine must be in a false state (not running) to allow refilling.
+		// Door must be open for refill using key, and the machine must be in a false state (not running) to allow refilling.
 		if (state == false)
 		{
+			char key;
+			cout << "The machine is empty. Insert the key to open the door by pressing 'k': ";
+			cin >> ws >> key;
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			door.setKey(tolower(key));
+			if (door.getKey() != 'k') {
+				cout << "Invalid key. Cannot open the door." << endl;
+				return;
+			}
 			door.openDoor();
 			snackDispenser.setRefill(true);
 			snackDispenser.refillSlots();
@@ -57,7 +66,8 @@ public:
 		{
 			snackDispenser.display();
 			cout << "\nDo you want to buy another snack (y/n)? ";
-			cin >> runagain;
+			cin >> ws >> runagain;
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
 			runagain = tolower(runagain);
 		}
 	}

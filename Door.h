@@ -9,15 +9,23 @@
 class Door {
 private:
 	bool state;
+	char key;
 public:
 	Door() {
 		state = false;
+		key = ' ';
 	}
 	void setState(bool s) {
 		state = s;
 	}
 	bool getState() {
 		return state;
+	}
+	void setKey(char k) {
+		key = k;
+	}
+	char getKey() {
+		return key;
 	}
 	void openDoor()
 	{
