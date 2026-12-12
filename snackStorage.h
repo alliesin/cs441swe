@@ -4,13 +4,16 @@
 #include "packageSlot.h"
 using namespace std;
 
+// snackStorage.h class definition
+// This class represents the storage of snacks in a vending machine.
+
 class SnackStorage {
 private:
-     // matrix 2x5
-    packageSlot slots[2][5]; 
+    // Slots are arranged as 2D matrix with two rows and 5 slots (2x5)
+    packageSlot slots[2][5];
 
 public:
-    //constructor
+	//constructor of snackStorage, initializes the packageID for each slot in the 2x5 matrix.
     SnackStorage()
     {
         int id = 1;
@@ -24,6 +27,7 @@ public:
         }
     }
 
+	//getters for snack and packageID based on the row and column indices of the slots in the 2x5 matrix
     string getSnack(int row, int col)
     {
         return slots[row][col].getSnack();
@@ -33,7 +37,7 @@ public:
         return slots[row][col].getPackageID();
     }
 
-    //fills each coil with the snack name
+    //Fills each slot with the snack name
     void refill(string names[2][5])
     {
         for (int i = 0; i < 2; i++)
@@ -45,8 +49,8 @@ public:
         }
     }
     
-    //Check if we have selected snack
-    string dropSnack(int choice) {
+	//Check if we have selected snack, if we do, drop it and return the snack name to be released to retrievalBin.
+    string dropSnack(int row, int col) {
         for (int i = 0; i < 2; i++) 
         {
             for (int y = 0; y < 5; y++) 
