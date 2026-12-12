@@ -58,6 +58,7 @@ public:
 			snackDispenser.display();
 			cout << "\nDo you want to buy another snack (y/n)? ";
 			cin >> runagain;
+			runagain = tolower(runagain);
 		}
 	}
 };
