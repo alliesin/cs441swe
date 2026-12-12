@@ -49,20 +49,13 @@ public:
         }
     }
     
-	//Check if we have selected snack, if we do, drop it and return the snack name to be released to retrievalBin.
+    // Drops the snack in the given slot and returns its name to be released to retrievalBin.
     string dropSnack(int row, int col) {
-        for (int i = 0; i < 2; i++) 
-        {
-            for (int y = 0; y < 5; y++) 
-            {
-                if (slots[i][y].getPackageID() == choice) 
-                {
-                    cout << "Dropping snack. Pick up in retrieval bin!" << endl;
-                    return slots[i][y].drop();
-                }
-            }
+        if (row < 0 || row >= 2 || col < 0 || col >= 5) {
+            throw out_of_range("Invalid package ID");
         }
-        throw out_of_range("Invalid package ID");
+        cout << "Dropping snack. Pick up in retrieval bin!" << endl;
+        return slots[row][col].drop();
     }
 
 };
